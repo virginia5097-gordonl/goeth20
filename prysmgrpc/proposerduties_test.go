@@ -28,9 +28,28 @@ func TestProposerDuties(t *testing.T) {
 		name       string
 		epoch      uint64
 		validators []client.ValidatorIDProvider
+		expected   int
 	}{
 		{
-			name: "Good",
+			name:     "Old",
+			epoch:    1,
+			expected: 32,
+		},
+		{
+			name:     "Current",
+			epoch:    10989,
+			expected: 32,
+		},
+		{
+			name:  "GoodWithValidators",
+			epoch: 10758,
+			validators: []client.ValidatorIDProvider{
+				&testValidatorIDProvider{
+					index:  46752,
+					pubKey: "0x93972e226623bd0c19d98d7774bb5da8230d37d3e629352d969fa7b76d03a5960c6f7e494b186940d3e4c8464d24d74a",
+				},
+			},
+			expected: 1,
 		},
 	}
 
@@ -42,6 +61,7 @@ func TestProposerDuties(t *testing.T) {
 			duties, err := service.ProposerDuties(context.Background(), test.epoch, test.validators)
 			require.NoError(t, err)
 			require.NotNil(t, duties)
+			require.Equal(t, test.expected, len(duties))
 		})
 	}
 }
