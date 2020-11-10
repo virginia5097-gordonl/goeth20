@@ -18,6 +18,7 @@ import (
 	"os"
 	"testing"
 
+	spec "github.com/attestantio/go-eth2-client/spec/phase0"
 	standardhttp "github.com/attestantio/go-eth2-client/standardhttp/v1"
 	"github.com/stretchr/testify/require"
 )
@@ -39,13 +40,13 @@ func TestSpec(t *testing.T) {
 
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			spec, err := service.Spec(context.Background())
+			config, err := service.Spec(context.Background())
 			require.NoError(t, err)
-			require.NotNil(t, spec)
+			require.NotNil(t, config)
 			// Check an integer type.
-			require.IsType(t, spec["BASE_REWARD_FACTOR"], uint64(0))
+			require.IsType(t, config["BASE_REWARD_FACTOR"], uint64(0))
 			// Check a byte array type.
-			require.IsType(t, spec["DOMAIN_DEPOSIT"], []byte{})
+			require.IsType(t, config["DOMAIN_DEPOSIT"], spec.DomainType{})
 		})
 	}
 }
