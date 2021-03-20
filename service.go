@@ -142,6 +142,24 @@ type AggregateAndProofDomainProvider interface {
 	AggregateAndProofDomain(ctx context.Context) (spec.DomainType, error)
 }
 
+// SyncCommitteeSelectionProofDomainProvider is the interface for providing the sync committee selection proof domain.
+type SyncCommitteeSelectionProofDomainProvider interface {
+	// SyncCommitteeSelectionProofDomain provides the sync committee selection proof domain.
+	SyncCommitteeSelectionProofDomain(ctx context.Context) (spec.DomainType, error)
+}
+
+// ContributionAndProofDomainProvider is the interface for providing the contribution and proof domain.
+type ContributionAndProofDomainProvider interface {
+	// ContributionAndProofDomain provides the contribution and proof domain.
+	ContributionAndProofDomain(ctx context.Context) (spec.DomainType, error)
+}
+
+// SyncCommitteeDomainProvider is the interface for providing the sync committee domain.
+type SyncCommitteeDomainProvider interface {
+	// SyncCommitteeDomain provides the sync committee domain.
+	SyncCommitteeDomain(ctx context.Context) (spec.DomainType, error)
+}
+
 // BeaconChainHeadUpdatedSource is the interface for a service that provides beacon chain head updates.
 type BeaconChainHeadUpdatedSource interface {
 	// AddOnBeaconChainHeadUpdatedHandler adds a handler provided with beacon chain head updates.
