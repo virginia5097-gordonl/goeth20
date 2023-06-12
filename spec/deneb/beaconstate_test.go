@@ -19,7 +19,7 @@ import (
 
 	"github.com/attestantio/go-eth2-client/spec/deneb"
 	require "github.com/stretchr/testify/require"
-	"gotest.tools/assert"
+	"github.com/stretchr/testify/assert"
 )
 
 func TestBeaconStateJSON(t *testing.T) {
