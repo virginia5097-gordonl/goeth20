@@ -13,14 +13,24 @@
 
 package deneb
 
-// VersionedHashLength is the number of bytes in a versioned hash.
-const VersionedHashLength = 32
+import (
+	"fmt"
 
-// KzgCommitmentLength is the number of bytes in a KZG commitment.
-const KzgCommitmentLength = 48
+	"github.com/attestantio/go-eth2-client/spec/deneb"
+	"github.com/goccy/go-yaml"
+)
 
-// BlobLength is the number of bytes in a data blob.
-const BlobLength = 131072
+// BlockContents represents the contents of a block, both block and blob.
+type BlockContents struct {
+	Block        *deneb.BeaconBlock
+	BlobSidecars []*deneb.BlobSidecar `ssz-max:"6"`
+}
 
-// KzgProofLength is the number of bytes in a KZG proof.
-const KzgProofLength = 48
+// String returns a string version of the structure.
+func (b *BlockContents) String() string {
+	data, err := yaml.Marshal(b)
+	if err != nil {
+		return fmt.Sprintf("ERR: %v", err)
+	}
+	return string(data)
+}
