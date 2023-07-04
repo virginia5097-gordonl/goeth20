@@ -14,6 +14,7 @@
 package deneb_test
 
 import (
+	"bytes"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -253,4 +254,18 @@ func TestConsensusSpec(t *testing.T) {
 			return nil
 		}))
 	}
+}
+
+func testYAMLFormat(input []byte) string {
+	val := make(map[string]any)
+	if err := yaml.UnmarshalWithOptions(input, &val, yaml.UseOrderedMap()); err != nil {
+		panic(err)
+	}
+
+	res, err := yaml.MarshalWithOptions(val, yaml.Flow(true))
+	if err != nil {
+		panic(err)
+	}
+
+	return string(bytes.ToLower(bytes.ReplaceAll(res, []byte(`"`), []byte(`'`))))
 }
