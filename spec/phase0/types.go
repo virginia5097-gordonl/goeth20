@@ -13,10 +13,6 @@
 
 package phase0
 
-import (
-	"fmt"
-)
-
 // Epoch is an epoch number.
 type Epoch uint64
 
@@ -34,27 +30,3 @@ type ForkDigest [4]byte
 
 // Domain is a signature domain.
 type Domain [32]byte
-
-// BLSPubKey is a BLS12-381 public key.
-type BLSPubKey [48]byte
-
-// String returns a string version of the structure.
-func (pk BLSPubKey) String() string {
-	return fmt.Sprintf("%#x", pk)
-}
-
-// Format formats the public key.
-func (pk BLSPubKey) Format(state fmt.State, v rune) {
-	format := string(v)
-	switch v {
-	case 's':
-		fmt.Fprint(state, pk.String())
-	case 'x', 'X':
-		if state.Flag('#') {
-			format = "#" + format
-		}
-		fmt.Fprintf(state, "%"+format, pk[:])
-	default:
-		fmt.Fprintf(state, "%"+format, pk[:])
-	}
-}
