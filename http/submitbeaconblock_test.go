@@ -74,7 +74,7 @@ func TestSubmitBeaconBlock(t *testing.T) {
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
 			// Fetch a block to propose.
-			res, err := service.(client.BeaconBlockProposalProvider).BeaconBlockProposal(ctx, &api.BeaconBlockProposalOpts{
+			res, err := service.(client.ProposalProvider).Proposal(ctx, &api.ProposalOpts{
 				Slot:                   test.slot,
 				RandaoReveal:           test.randaoReveal,
 				Graffiti:               test.graffiti,
