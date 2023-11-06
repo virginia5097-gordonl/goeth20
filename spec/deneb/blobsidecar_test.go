@@ -16,7 +16,6 @@ package deneb_test
 import (
 	"bytes"
 	"encoding/json"
-	"fmt"
 	"testing"
 
 	"github.com/attestantio/go-eth2-client/spec/deneb"
@@ -237,9 +236,7 @@ func TestBlobSidecarYAML(t *testing.T) {
 				require.NoError(t, err)
 				assert.Equal(t, res.String(), string(rt))
 				rt = bytes.TrimSuffix(rt, []byte("\n"))
-				fmt.Printf("%s\n", string(test.input))
-				fmt.Printf("%s\n", string(rt))
-				// assert.Equal(t, string(test.input), string(rt))
+				assert.Equal(t, string(test.input), string(rt))
 			}
 		})
 	}
